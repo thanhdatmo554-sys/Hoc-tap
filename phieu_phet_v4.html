@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phiếu thực hành PhET – Bài 25: Động năng. Thế năng</title>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gfp: #673AB7;
+  --gfp-dark: #512DA8;
+  --gfp-light: #EDE7F6;
+  --gfp-text: #311B92;
+  --gfp-mid: #7E57C2;
+  --required: #C62828;
+  --border: #DADCE0;
+  --bg: #F0EBF8;
+  --card: #fff;
+  --text: #202124;
+  --muted: #5F6368;
+  --input-border: #9E9E9E;
+  --focus: #673AB7;
+  --step-bg: #F3E5F5;
+  --step-border: #CE93D8;
+  --table-head: #EDE7F6;
+  --table-border: #D1C4E9;
+  --correct: #1B5E20;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --gfp: #B39DDB;
+    --gfp-dark: #9575CD;
+    --gfp-light: #311B92;
+    --gfp-text: #EDE7F6;
+    --gfp-mid: #CE93D8;
+    --required: #EF9A9A;
+    --border: #3C4043;
+    --bg: #1A1A2E;
+    --card: #2D2D44;
+    --text: #E8EAED;
+    --muted: #9AA0A6;
+    --input-border: #5F6368;
+    --focus: #B39DDB;
+    --step-bg: #1A0533;
+    --step-border: #7B1FA2;
+    --table-head: #26215C;
+    --table-border: #4527A0;
+    --correct: #A5D6A7;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Google Sans', 'Roboto', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 0;
+}
+.page { max-width: 680px; margin: 0 auto; padding: 20px 12px 60px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 12px;
+}
+.card-header {
+  border-top: 10px solid var(--gfp);
+  border-radius: 8px 8px 0 0;
+}
+.phet-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--gfp-light);
+  color: var(--gfp-text);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 99px;
+  margin-bottom: 12px;
+}
+.form-title {
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--text);
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+.form-desc {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+.phet-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gfp);
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+.phet-btn:hover { background: var(--gfp-dark); }
+.phet-btn svg { width: 16px; height: 16px; }
+
+.q-block { margin-bottom: 24px; }
+.q-label {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text);
+  display: block;
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+.req { color: var(--required); margin-left: 3px; }
+.q-hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+input[type="text"], input[type="email"] {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid var(--input-border);
+  background: transparent;
+  font-family: 'Google Sans','Roboto',sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  padding: 6px 0 4px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+input[type="text"]:focus, input[type="email"]:focus {
+  border-bottom: 2px solid var(--focus);
+}
+textarea {
+  width: 100%;
+  min-height: 88px;
+  border: 1px solid var(--input-border);
+  border-radius: 4px;
+  background: transparent;
+  font-family: 'Google Sans','Roboto',sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  padding: 10px 12px;
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.15s;
+}
+textarea:focus { border: 2px solid var(--focus); }
+
+.radio-group { display: flex; flex-direction: column; gap: 10px; }
+.radio-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.radio-option:hover { background: var(--step-bg); }
+.radio-option input[type="radio"] {
+  width: auto;
+  margin-top: 2px;
+  accent-color: var(--gfp);
+  cursor: pointer;
+}
+.radio-option .ro-label { font-size: 14px; color: var(--text); line-height: 1.5; }
+.radio-option .ro-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+.group-section { display: none; }
+.group-section.active { display: block; }
+
+.section-title {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--gfp-text);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.group-badge {
+  background: var(--gfp);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 10px;
+  border-radius: 99px;
+}
+.section-subtitle { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+.divider { height: 1px; background: var(--border); margin: 20px 0; }
+
+.steps-box {
+  background: var(--step-bg);
+  border-left: 4px solid var(--step-border);
+  border-radius: 0 6px 6px 0;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+}
+.steps-title { font-size: 12px; font-weight: 500; color: var(--gfp-text); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+.steps-list { list-style: none; padding: 0; counter-reset: step; }
+.steps-list li {
+  counter-increment: step;
+  font-size: 13px;
+  color: var(--muted);
+  padding: 4px 0 4px 28px;
+  position: relative;
+  line-height: 1.5;
+}
+.steps-list li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: 18px;
+  height: 18px;
+  background: var(--gfp);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.table-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin-bottom: 20px;
+  table-layout: fixed;
+}
+.tbl th {
+  background: var(--table-head);
+  color: var(--gfp-text);
+  font-weight: 500;
+  padding: 8px 10px;
+  text-align: center;
+  border: 1px solid var(--table-border);
+  font-size: 12px;
+}
+.tbl td {
+  padding: 0;
+  border: 1px solid var(--table-border);
+  background: var(--card);
+}
+.tbl td.fixed {
+  padding: 8px 10px;
+  font-weight: 500;
+  color: var(--gfp-text);
+  background: var(--step-bg);
+  text-align: center;
+  font-size: 12px;
+}
+.tbl td.formula {
+  padding: 8px 10px;
+  font-style: italic;
+  color: var(--muted);
+  text-align: center;
+  font-size: 12px;
+}
+.tbl input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-family: 'Google Sans','Roboto',sans-serif;
+  font-size: 13px;
+  color: var(--text);
+  padding: 8px 10px;
+  outline: none;
+  text-align: center;
+}
+.tbl input:focus { background: #EDE7F633; }
+
+.q-num {
+  display: inline-block;
+  background: var(--gfp-light);
+  color: var(--gfp-text);
+  font-size: 11px;
+  font-weight: 600;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 20px;
+  margin-right: 6px;
+  flex-shrink: 0;
+}
+.q-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.q-row .q-label { margin-bottom: 6px; }
+
+.common-card { border-top: 4px solid var(--gfp-mid); }
+.submit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+.submit-btn {
+  background: var(--gfp);
+  color: #fff;
+  border: none;
+  padding: 10px 28px;
+  border-radius: 4px;
+  font-family: 'Google Sans','Roboto',sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.submit-btn:hover { background: var(--gfp-dark); }
+.clear-btn {
+  background: none;
+  border: none;
+  color: var(--gfp);
+  font-family: 'Google Sans','Roboto',sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 10px 0;
+}
+.clear-btn:hover { text-decoration: underline; }
+
+.success-screen {
+  display: none;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  border-top: 10px solid #0D9D58;
+  padding: 40px 32px;
+  text-align: center;
+}
+.success-icon { font-size: 48px; color: #0D9D58; margin-bottom: 16px; }
+.success-title { font-size: 22px; font-weight: 400; color: var(--text); margin-bottom: 8px; }
+.success-desc { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+.progress-bar {
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--gfp);
+  border-radius: 2px;
+  width: 0%;
+  transition: width 0.3s;
+}
+
+.no-group-msg {
+  text-align: center;
+  padding: 32px 16px;
+  color: var(--muted);
+  font-size: 14px;
+  background: var(--step-bg);
+  border-radius: 6px;
+  border: 1px dashed var(--step-border);
+}
+.no-group-msg svg { display: block; margin: 0 auto 12px; opacity: 0.5; }
+
+.formula-chip {
+  display: inline-block;
+  background: var(--gfp-light);
+  color: var(--gfp-text);
+  font-size: 13px;
+  font-style: italic;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 99px;
+  margin: 4px 0 12px;
+}
+
+.note-box {
+  background: #FFF8E1;
+  border-left: 4px solid #FFC107;
+  border-radius: 0 6px 6px 0;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  font-size: 12px;
+  color: #5D4037;
+}
+@media (prefers-color-scheme: dark) {
+  .note-box { background: #332900; color: #FFCC80; border-left-color: #FFB300; }
+  .success-icon { color: #66BB6A; }
+}
+</style>
+
+<div class="page" id="mainForm">
+
+  <!-- ── HEADER ── -->
+  <div class="card card-header">
+    <div class="phet-badge">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><circle cx="8" cy="8" r="6"/><path d="M8 5v4l2 2"/></svg>
+      Hoạt động 2 · Trong giờ học · 20 phút
+    </div>
+    <h1 class="form-title">Phiếu thực hành số – PhET Energy Skate Park</h1>
+    <p class="form-desc">
+      Bài 25: Động năng. Thế năng | Vật lí 10 – Kết nối tri thức với cuộc sống<br>
+      Mỗi nhóm thực hiện một nhiệm vụ khảo sát. Điền đầy đủ vào phiếu trước khi báo cáo.
+    </p>
+    <a class="phet-btn" href="https://phet.colorado.edu/vi/simulations/energy-skate-park-basics" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      Mở PhET Energy Skate Park (Basics)
+    </a>
+  </div>
+
+  <!-- ── INFO ── -->
+  <div class="card">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px">
+      <div class="q-block" style="margin-bottom:0">
+        <label class="q-label">Họ và tên học sinh<span class="req">*</span></label>
+        <input type="text" id="f-name" placeholder="Nguyễn Văn A" required>
+      </div>
+      <div class="q-block" style="margin-bottom:0">
+        <label class="q-label">Lớp<span class="req">*</span></label>
+        <input type="text" id="f-class" placeholder="10A1">
+      </div>
+    </div>
+
+    <div class="q-block">
+      <label class="q-label">Chọn nhóm của bạn<span class="req">*</span></label>
+      <div class="radio-group" id="group-select">
+        <label class="radio-option">
+          <input type="radio" name="nhom" value="1">
+          <div>
+            <div class="ro-label">Nhóm 1 – Khảo sát Động năng</div>
+            <div class="ro-desc">Tìm hiểu sự phụ thuộc của Wđ vào khối lượng m và vận tốc v</div>
+          </div>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="nhom" value="2">
+          <div>
+            <div class="ro-label">Nhóm 2 – Khảo sát Thế năng trọng trường</div>
+            <div class="ro-desc">Tìm hiểu sự phụ thuộc của Wt vào khối lượng m và độ cao h</div>
+          </div>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="nhom" value="3">
+          <div>
+            <div class="ro-label">Nhóm 3 – Sự chuyển hóa Wđ ↔ Wt</div>
+            <div class="ro-desc">Quan sát Energy Bar và Energy Graph theo vị trí trên đường trượt</div>
+          </div>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="nhom" value="4">
+          <div>
+            <div class="ro-label">Nhóm 4 – Ảnh hưởng của lực ma sát đến cơ năng</div>
+            <div class="ro-desc">So sánh tổng cơ năng khi Friction = Off và Friction = On</div>
+          </div>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PLACEHOLDER (shown before group selection) ── -->
+  <div id="no-group-msg" class="card">
+    <div class="no-group-msg">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+      Vui lòng chọn nhóm ở trên để hiển thị câu hỏi thực hành của nhóm bạn
+    </div>
+  </div>
+
+  <!-- ══════════ NHÓM 1 ══════════ -->
+  <div class="group-section" id="g1">
+    <div class="card">
+      <div class="section-title">
+        <span class="group-badge">Nhóm 1</span>
+        Khảo sát Động năng (Wđ)
+      </div>
+      <p class="section-subtitle">Nhiệm vụ: Xác định sự phụ thuộc của động năng vào khối lượng m và vận tốc v</p>
+      <div class="formula-chip">Wđ = ½mv² &nbsp;(đơn vị: J – Jun)</div>
+
+      <div class="steps-box">
+        <div class="steps-title">📋 Hướng dẫn thực hành</div>
+        <ol class="steps-list">
+          <li>Mở PhET → chọn tab <strong>"Giới thiệu"</strong> (Introduction)</li>
+          <li>Kéo thanh <strong>Friction về 0</strong> (tắt hoàn toàn ma sát)</li>
+          <li>Chọn <strong>"Energy Bar" và "Speed"</strong> để hiển thị số liệu</li>
+          <li>Đặt vận động viên tại một điểm cố định trên đường trượt</li>
+          <li>Thay đổi <strong>khối lượng m</strong> (kéo thanh Mass), đọc và ghi Wđ từ thanh Energy</li>
+          <li>Tiếp theo: giữ m = 20 kg, thay đổi <strong>vận tốc v</strong> bằng cách thả từ các độ cao khác nhau</li>
+        </ol>
+      </div>
+
+      <div class="divider"></div>
+      <div class="table-label">📊 Bảng 1: Thay đổi khối lượng m &nbsp;(v ≈ 5 m/s, tắt ma sát)</div>
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th style="width:20%">m (kg)</th>
+            <th style="width:18%">v (m/s)</th>
+            <th style="width:31%">Wđ đọc từ PhET (J)</th>
+            <th style="width:31%">Wđ tính theo ½mv²&nbsp;(J)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="fixed">10</td><td class="fixed">5</td><td><input type="text" placeholder="Nhập..."></td><td class="formula">½ × 10 × 25 = ?</td></tr>
+          <tr><td class="fixed">20</td><td class="fixed">5</td><td><input type="text" placeholder="Nhập..."></td><td class="formula">½ × 20 × 25 = ?</td></tr>
+          <tr><td class="fixed">30</td><td class="fixed">5</td><td><input type="text" placeholder="Nhập..."></td><td class="formula">½ × 30 × 25 = ?</td></tr>
+          <tr><td class="fixed">40</td><td class="fixed">5</td><td><input type="text" placeholder="Nhập..."></td><td class="formula">½ × 40 × 25 = ?</td></tr>
+        </tbody>
+      </table>
+
+      <div class="table-label">📊 Bảng 2: Thay đổi vận tốc v &nbsp;(m = 20 kg, tắt ma sát)</div>
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th style="width:20%">m (kg)</th>
+            <th style="width:18%">v (m/s)</th>
+            <th style="width:31%">Wđ đọc từ PhET (J)</th>
+            <th style="width:31%">Wđ tính theo ½mv²&nbsp;(J)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="fixed">20</td><td class="fixed">3</td><td><input type="text" placeholder="Nhập..."></td><td class="formula">½ × 20 × 9 = ?</td></tr>
+          <tr><td class="fixed">20</td><td class="fixed">5</td><td><input type="text" placeholder="Nhập..."></td><td class="formula">½ × 20 × 25 = ?</td></tr>
+          <tr><td class="fixed">20</td><td class="fixed">7</td><td><input type="text" placeholder="Nhập..."></td><td class="formula">½ × 20 × 49 = ?</td></tr>
+        </tbody>
+      </table>
+
+      <div class="divider"></div>
+      <p style="font-size:14px;font-weight:500;color:var(--text);margin-bottom:16px">💬 Câu hỏi phân tích</p>
+
+      <div class="q-block">
+        <div class="q-row"><span class="q-num">1</span>
+          <div style="flex:1">
+            <label class="q-label">Khi khối lượng m tăng gấp đôi (vận tốc v không đổi), động năng Wđ thay đổi như thế nào? Giải thích.<span class="req">*</span></label>
+            <textarea placeholder="Ví dụ: Wđ tăng gấp đôi vì..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-row"><span class="q-num">2</span>
+          <div style="flex:1">
+            <label class="q-label">Khi vận tốc v tăng gấp đôi (khối lượng m không đổi), động năng Wđ thay đổi như thế nào? Giải thích.<span class="req">*</span></label>
+            <textarea placeholder="Ví dụ: Wđ tăng gấp bốn vì..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-row"><span class="q-num">3</span>
+          <div style="flex:1">
+            <label class="q-label">Khi vật đứng yên (v = 0), động năng Wđ bằng bao nhiêu? Điều đó cho thấy điều gì?<span class="req">*</span></label>
+            <textarea placeholder="Wđ = ... vì ..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-row"><span class="q-num">4</span>
+          <div style="flex:1">
+            <label class="q-label">Kết luận: Động năng Wđ phụ thuộc vào những yếu tố nào? Viết biểu thức và nêu ý nghĩa từng đại lượng.<span class="req">*</span></label>
+            <textarea placeholder="Wđ = ... trong đó: m là ..., v là ..., đơn vị ..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-row"><span class="q-num">5</span>
+          <div style="flex:1">
+            <label class="q-label">Nêu một ví dụ thực tế cho thấy vật có động năng lớn gây ra tác động mạnh. Giải thích bằng công thức Wđ = ½mv².</label>
+            <textarea placeholder="Ví dụ: Xe tải nặng (m lớn) chạy nhanh (v lớn) nên..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ NHÓM 2 ══════════ -->
+  <div class="group-section" id="g2">
+    <div class="card">
+      <div class="section-title">
+        <span class="group-badge">Nhóm 2</span>
+        Khảo sát Thế năng trọng trường (Wt)
+      </div>
+      <p class="section-subtitle">Nhiệm vụ: Xác định sự phụ thuộc của thế năng vào độ cao h và ý nghĩa của mốc thế năng</p>
+      <div class="formula-chip">Wt = mgh &nbsp;(m: kg, g ≈ 10 m/s², h: m, Wt: J)</div>
+
+      <div class="steps-box">
+        <div class="steps-title">📋 Hướng dẫn thực hành</div>
+        <ol class="steps-list">
+          <li>Mở PhET → chọn tab <strong>"Giới thiệu"</strong> (Introduction)</li>
+          <li><strong>Tắt ma sát</strong> (Friction = 0). Đặt khối lượng m = 20 kg</li>
+          <li>Bật hiển thị <strong>"Potential Energy"</strong> trên thanh Energy Bar</li>
+          <li>Kéo thanh <strong>"Reference height"</strong> đặt mốc thế năng tại mặt đất (h = 0 ở đáy)</li>
+          <li>Đặt vận động viên tại các độ cao h khác nhau (v = 0), đọc và ghi Wt</li>
+          <li>Thử <strong>dời mốc thế năng</strong> lên cao hơn → quan sát Wt thay đổi như thế nào</li>
+        </ol>
+      </div>
+
+      <div class="divider"></div>
+      <div class="table-label">📊 Bảng 1: Thay đổi độ cao h &nbsp;(m = 20 kg, mốc tại mặt đất, tắt ma sát)</div>
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th style="width:18%">m (kg)</th>
+            <th style="width:20%">h (m)</th>
+            <th style="width:31%">Wt đọc từ PhET (J)</th>
+            <th style="width:31%">Wt tính mgh (J)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="fixed">20</td><td class="fixed">0</td><td><input type="text" placeholder="Nhập..."></td><td class="formula">20×10×0 = 0</td></tr>
+          <tr><td class="fixed">20</td><td class="fixed">1</td><td><input type="text" placeholder="Nhập..."></td><td class="formula">20×10×1 = ?</td></tr>
+          <tr><td class="fixed">20</td><td class="fixed">2</td><td><input type="text" placeholder="Nhập..."></td><td class="formula">20×10×2 = ?</td></tr>
+          <tr><td class="fixed">20</td><td class="fixed">3</td><td><input type="text" placeholder="Nhập..."></td><td class="formula">20×10×3 = ?</td></tr>
+          <tr><td class="fixed">20</td><td class="fixed">4</td><td><input type="text" placeholder="Nhập..."></td><td class="formula">20×10×4 = ?</td></tr>
+        </tbody>
+      </table>
+
+      <div class="table-label">📊 Bảng 2: Thay đổi khối lượng m &nbsp;(h = 3 m cố định, mốc tại mặt đất)</div>
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th style="width:18%">m (kg)</th>
+            <th style="width:20%">h (m)</th>
+            <th style="width:31%">Wt đọc từ PhET (J)</th>
+            <th style="width:31%">Wt tính mgh (J)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="fixed">10</td><td class="fixed">3</td><td><input type="text" placeholder="Nhập..."></td><td class="formula">10×10×3 = ?</td></tr>
+          <tr><td class="fixed">20</td><td class="fixed">3</td><td><input type="text" placeholder="Nhập..."></td><td class="formula">20×10×3 = ?</td></tr>
+          <tr><td class="fixed">30</td><td class="fixed">3</td><td><input type="text" placeholder="Nhập..."></td><td class="formula">30×10×3 = ?</td></tr>
+        </tbody>
+      </table>
+
+      <div class="divider"></div>
+      <p style="font-size:14px;font-weight:500;color:var(--text);margin-bottom:16px">💬 Câu hỏi phân tích</p>
+
+      <div class="q-block">
+        <div class="q-row"><span class="q-num">1</span>
+          <div style="flex:1">
+            <label class="q-label">Khi độ cao h tăng gấp đôi (m không đổi), thế năng Wt thay đổi như thế nào?<span class="req">*</span></label>
+            <textarea placeholder="Wt tăng gấp... vì..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-row"><span class="q-num">2</span>
+          <div style="flex:1">
+            <label class="q-label">Khi vật ở đúng vị trí mốc thế năng (h = 0), Wt bằng bao nhiêu? Điều đó có ý nghĩa gì?<span class="req">*</span></label>
+            <textarea placeholder="Wt = ... vì..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-row"><span class="q-num">3</span>
+          <div style="flex:1">
+            <label class="q-label">Khi dời mốc thế năng lên cao hơn vị trí vật đang đứng, Wt thay đổi như thế nào? Em rút ra nhận xét gì về mốc thế năng?<span class="req">*</span></label>
+            <textarea placeholder="Khi mốc thế năng lên cao hơn, Wt của vật..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-row"><span class="q-num">4</span>
+          <div style="flex:1">
+            <label class="q-label">Kết luận: Thế năng trọng trường Wt phụ thuộc vào những yếu tố nào? Viết biểu thức và nêu ý nghĩa từng đại lượng.<span class="req">*</span></label>
+            <textarea placeholder="Wt = ... trong đó: m là..., g là..., h là..., đơn vị là..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-row"><span class="q-num">5</span>
+          <div style="flex:1">
+            <label class="q-label">Nêu một ứng dụng thực tế của thế năng trọng trường (ví dụ: đập thủy điện, búa đóng cọc,...). Giải thích.</label>
+            <textarea placeholder="Ứng dụng: ... Giải thích: vật ở độ cao h lớn thì Wt lớn, khi rơi..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ NHÓM 3 ══════════ -->
+  <div class="group-section" id="g3">
+    <div class="card">
+      <div class="section-title">
+        <span class="group-badge">Nhóm 3</span>
+        Sự chuyển hóa Wđ ↔ Wt theo vị trí
+      </div>
+      <p class="section-subtitle">Nhiệm vụ: Quan sát và ghi nhận sự chuyển hóa giữa động năng và thế năng tại các vị trí trên đường trượt</p>
+
+      <div class="steps-box">
+        <div class="steps-title">📋 Hướng dẫn thực hành</div>
+        <ol class="steps-list">
+          <li>Mở PhET → chọn tab <strong>"Giới thiệu"</strong>. Kéo Friction = 0 (tắt ma sát)</li>
+          <li>Bật hiển thị: <strong>"Kinetic Energy", "Potential Energy", "Total Energy"</strong> trên Energy Bar</li>
+          <li>Bật <strong>"Energy vs Position" graph</strong> ở góc dưới màn hình để xem đồ thị</li>
+          <li>Đặt mốc thế năng tại đáy thấp nhất của đường trượt</li>
+          <li><strong>Thả vận động viên từ đỉnh</strong> (v = 0 ban đầu), quan sát số liệu thay đổi</li>
+          <li>Dừng vật tại 3 vị trí (đỉnh, giữa, đáy) → ghi Wđ và Wt từ thanh Energy</li>
+        </ol>
+      </div>
+
+      <div class="note-box">
+        ⚠️ Lưu ý: Tắt hoàn toàn ma sát để tổng Wđ + Wt không thay đổi. Đọc số liệu từ thanh "Energy Bar" hoặc tab "Bar Graph".
+      </div>
+
+      <div class="divider"></div>
+      <div class="table-label">📊 Bảng số liệu: Ghi nhận tại 3 vị trí trên đường trượt &nbsp;(tắt ma sát, m = 20 kg)</div>
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th style="width:25%">Vị trí</th>
+            <th style="width:15%">h (m)</th>
+            <th style="width:15%">v (m/s)</th>
+            <th style="width:15%">Wđ (J)</th>
+            <th style="width:15%">Wt (J)</th>
+            <th style="width:15%">Wđ+Wt (J)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="fixed">Đỉnh đường trượt<br><small>(thả ra, v = 0)</small></td>
+            <td><input type="text" placeholder="h = ?"></td>
+            <td class="fixed">0</td>
+            <td class="fixed">0</td>
+            <td><input type="text" placeholder="Nhập..."></td>
+            <td><input type="text" placeholder="Tính..."></td>
+          </tr>
+          <tr>
+            <td class="fixed">Điểm giữa dốc</td>
+            <td><input type="text" placeholder="h = ?"></td>
+            <td><input type="text" placeholder="v = ?"></td>
+            <td><input type="text" placeholder="Nhập..."></td>
+            <td><input type="text" placeholder="Nhập..."></td>
+            <td><input type="text" placeholder="Tính..."></td>
+          </tr>
+          <tr>
+            <td class="fixed">Đáy thấp nhất<br><small>(mốc thế năng)</small></td>
+            <td class="fixed">0</td>
+            <td><input type="text" placeholder="v = ?"></td>
+            <td><input type="text" placeholder="Nhập..."></td>
+            <td class="fixed">0</td>
+            <td><input type="text" placeholder="Tính..."></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="divider"></div>
+      <p style="font-size:14px;font-weight:500;color:var(--text);margin-bottom:16px">💬 Câu hỏi phân tích</p>
+
+      <div class="q-block">
+        <div class="q-row"><span class="q-num">1</span>
+          <div style="flex:1">
+            <label class="q-label">Khi vật chuyển động từ đỉnh xuống đáy: Wđ thay đổi như thế nào? Wt thay đổi như thế nào?<span class="req">*</span></label>
+            <textarea placeholder="Wđ: tăng / giảm vì... ; Wt: tăng / giảm vì..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-row"><span class="q-num">2</span>
+          <div style="flex:1">
+            <label class="q-label">Nhìn vào cột Wđ + Wt: tổng này có thay đổi khi vật chuyển động (khi tắt ma sát) không? Giải thích tại sao.<span class="req">*</span></label>
+            <textarea placeholder="Tổng Wđ + Wt: có / không thay đổi vì..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-row"><span class="q-num">3</span>
+          <div style="flex:1">
+            <label class="q-label">Tại vị trí nào động năng Wđ đạt lớn nhất? Tại vị trí nào thế năng Wt đạt lớn nhất? Giải thích.<span class="req">*</span></label>
+            <textarea placeholder="Wđ lớn nhất tại... vì...; Wt lớn nhất tại... vì..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-row"><span class="q-num">4</span>
+          <div style="flex:1">
+            <label class="q-label">Nêu quy luật chuyển hóa giữa Wđ và Wt trong quá trình chuyển động (khi không có ma sát).<span class="req">*</span></label>
+            <textarea placeholder="Khi vật chuyển động xuống dốc, Wt chuyển hóa thành Wđ... Tổng cơ năng..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-row"><span class="q-num">5</span>
+          <div style="flex:1">
+            <label class="q-label">Tàu lượn siêu tốc có áp dụng nguyên lý chuyển hóa Wđ ↔ Wt không? Giải thích và liên hệ với kết quả thực hành của nhóm.</label>
+            <textarea placeholder="Tàu lượn siêu tốc: khi ở đỉnh cao, Wt lớn... khi xuống dốc..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ NHÓM 4 ══════════ -->
+  <div class="group-section" id="g4">
+    <div class="card">
+      <div class="section-title">
+        <span class="group-badge">Nhóm 4</span>
+        Ảnh hưởng của lực ma sát đến cơ năng
+      </div>
+      <p class="section-subtitle">Nhiệm vụ: So sánh tổng Wđ + Wt khi có và không có lực ma sát (Friction On/Off)</p>
+
+      <div class="steps-box">
+        <div class="steps-title">📋 Hướng dẫn thực hành</div>
+        <ol class="steps-list">
+          <li>Mở PhET → tab <strong>"Giới thiệu"</strong>. Đặt m = 20 kg. Bật <strong>"Thermal Energy"</strong> trên Energy Bar</li>
+          <li><strong>Thí nghiệm 1:</strong> Kéo Friction = 0 (tắt ma sát hoàn toàn)</li>
+          <li>Thả vật từ đỉnh → dừng vật tại 3 vị trí → ghi Wđ, Wt, Nhiệt năng, Tổng</li>
+          <li><strong>Thí nghiệm 2:</strong> Kéo Friction lên mức <strong>tối đa (Max)</strong></li>
+          <li>Thả vật từ cùng độ cao đó → dừng vật tại 3 vị trí → ghi lại số liệu</li>
+          <li>So sánh tổng năng lượng giữa hai trường hợp và rút ra kết luận</li>
+        </ol>
+      </div>
+
+      <div class="divider"></div>
+      <div class="table-label">📊 Bảng 1: Không có ma sát &nbsp;(Friction = Off, m = 20 kg)</div>
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th style="width:24%">Vị trí</th>
+            <th style="width:19%">Wđ (J)</th>
+            <th style="width:19%">Wt (J)</th>
+            <th style="width:19%">Nhiệt năng (J)</th>
+            <th style="width:19%">Tổng (J)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="fixed">Đỉnh (v = 0)</td><td class="fixed">0</td><td><input type="text" placeholder="Nhập..."></td><td class="fixed">0</td><td><input type="text" placeholder="Tính..."></td></tr>
+          <tr><td class="fixed">Giữa dốc</td><td><input type="text" placeholder="Nhập..."></td><td><input type="text" placeholder="Nhập..."></td><td class="fixed">0</td><td><input type="text" placeholder="Tính..."></td></tr>
+          <tr><td class="fixed">Đáy (h = 0)</td><td><input type="text" placeholder="Nhập..."></td><td class="fixed">0</td><td class="fixed">0</td><td><input type="text" placeholder="Tính..."></td></tr>
+        </tbody>
+      </table>
+
+      <div class="table-label">📊 Bảng 2: Có ma sát &nbsp;(Friction = Max, cùng m và độ cao ban đầu)</div>
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th style="width:24%">Vị trí</th>
+            <th style="width:19%">Wđ (J)</th>
+            <th style="width:19%">Wt (J)</th>
+            <th style="width:19%">Nhiệt năng (J)</th>
+            <th style="width:19%">Tổng (J)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="fixed">Đỉnh (v = 0)</td><td class="fixed">0</td><td><input type="text" placeholder="Nhập..."></td><td class="fixed">0</td><td><input type="text" placeholder="Tính..."></td></tr>
+          <tr><td class="fixed">Giữa dốc</td><td><input type="text" placeholder="Nhập..."></td><td><input type="text" placeholder="Nhập..."></td><td><input type="text" placeholder="Nhập..."></td><td><input type="text" placeholder="Tính..."></td></tr>
+          <tr><td class="fixed">Đáy (h = 0)</td><td><input type="text" placeholder="Nhập..."></td><td class="fixed">0</td><td><input type="text" placeholder="Nhập..."></td><td><input type="text" placeholder="Tính..."></td></tr>
+        </tbody>
+      </table>
+
+      <div class="divider"></div>
+      <p style="font-size:14px;font-weight:500;color:var(--text);margin-bottom:16px">💬 Câu hỏi phân tích</p>
+
+      <div class="q-block">
+        <div class="q-row"><span class="q-num">1</span>
+          <div style="flex:1">
+            <label class="q-label">Khi không có ma sát (Friction = Off): tổng Wđ + Wt có thay đổi theo thời gian không? Rút ra nhận xét.<span class="req">*</span></label>
+            <textarea placeholder="Tổng Wđ + Wt khi không có ma sát: ..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-row"><span class="q-num">2</span>
+          <div style="flex:1">
+            <label class="q-label">Khi có ma sát (Friction = Max): tổng Wđ + Wt có thay đổi không? Lượng năng lượng "mất đi" so với ban đầu có liên quan đến cột "Nhiệt năng" như thế nào?<span class="req">*</span></label>
+            <textarea placeholder="Khi có ma sát, tổng Wđ + Wt: ... Năng lượng mất đi chuyển thành..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-row"><span class="q-num">3</span>
+          <div style="flex:1">
+            <label class="q-label">Nếu cộng thêm cả Nhiệt năng vào (Wđ + Wt + Nhiệt năng), tổng này có thay đổi khi có ma sát không? Điều này cho thấy điều gì về năng lượng?<span class="req">*</span></label>
+            <textarea placeholder="Tổng Wđ + Wt + Nhiệt năng: ...  Điều này cho thấy..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-row"><span class="q-num">4</span>
+          <div style="flex:1">
+            <label class="q-label">Kết luận: Lực ma sát ảnh hưởng như thế nào đến cơ năng của vật? Năng lượng có "mất đi" thực sự không?<span class="req">*</span></label>
+            <textarea placeholder="Lực ma sát làm cơ năng (Wđ + Wt) của vật... Nhưng tổng năng lượng toàn hệ thống thì..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-row"><span class="q-num">5</span>
+          <div style="flex:1">
+            <label class="q-label">Trong thực tế, khi nào cần giảm thiểu ma sát? Khi nào cần tăng ma sát? Nêu một ví dụ cụ thể cho mỗi trường hợp.</label>
+            <textarea placeholder="Cần giảm ma sát: ví dụ... (để...) ; Cần tăng ma sát: ví dụ... (để...)"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PHẦN CHUNG (shown after group selection) ── -->
+  <div class="group-section card common-card" id="g-common">
+    <p style="font-size:15px;font-weight:500;color:var(--text);margin-bottom:16px">🔗 Phần dành cho tất cả các nhóm</p>
+
+    <div class="q-block">
+      <label class="q-label">Ảnh chụp màn hình PhET nổi bật nhất của nhóm bạn (mô tả nội dung ảnh)<span class="req">*</span></label>
+      <textarea placeholder="Mô tả ảnh: Ảnh chụp thể hiện... tại thời điểm... cho thấy..."></textarea>
+      <p class="q-hint">* Sẽ đăng ảnh thực lên Padlet sau khi nộp phiếu này</p>
+    </div>
+
+    <div class="q-block">
+      <label class="q-label">Kết luận chính của nhóm (2–3 câu ngắn gọn để báo cáo trước lớp)<span class="req">*</span></label>
+      <textarea placeholder="Qua thực hành, nhóm... rút ra kết luận: ..."></textarea>
+    </div>
+
+    <div class="q-block">
+      <label class="q-label">Câu hỏi của nhóm muốn gửi đến các nhóm khác</label>
+      <textarea placeholder="Ví dụ: Nhóm 1 hỏi nhóm 3: Khi Wt giảm hoàn toàn về 0 thì...?"></textarea>
+    </div>
+
+    <div class="q-block">
+      <label class="q-label">Tự đánh giá mức độ hoàn thành nhiệm vụ của nhóm<span class="req">*</span></label>
+      <div class="radio-group" style="margin-top:4px">
+        <label class="radio-option"><input type="radio" name="rate" value="4"><div><div class="ro-label">⭐⭐⭐⭐ Hoàn thành xuất sắc – Đầy đủ số liệu, phân tích sâu</div></div></label>
+        <label class="radio-option"><input type="radio" name="rate" value="3"><div><div class="ro-label">⭐⭐⭐ Hoàn thành tốt – Có đầy đủ số liệu, phân tích cơ bản</div></div></label>
+        <label class="radio-option"><input type="radio" name="rate" value="2"><div><div class="ro-label">⭐⭐ Hoàn thành – Còn một số câu hỏi chưa trả lời đủ</div></div></label>
+        <label class="radio-option"><input type="radio" name="rate" value="1"><div><div class="ro-label">⭐ Cần cố gắng hơn – Thiếu nhiều số liệu hoặc phân tích</div></div></label>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="submit-row">
+      <button class="clear-btn" type="button" onclick="clearForm()">Xóa câu trả lời</button>
+      <button class="submit-btn" type="button" onclick="submitForm()">Nộp phiếu thực hành</button>
+    </div>
+  </div>
+
+</div><!-- end mainForm -->
+
+<!-- ── SUCCESS ── -->
+<div class="page" id="successPage" style="display:none">
+  <div class="success-screen" style="display:block">
+    <div class="success-icon">✓</div>
+    <div class="success-title">Đã nộp phiếu thực hành!</div>
+    <p class="success-desc">
+      Cảm ơn nhóm bạn đã hoàn thành phiếu thực hành PhET Energy Skate Park.<br>
+      Bước tiếp theo: <strong>Đăng ảnh chụp màn hình lên Padlet</strong> và chuẩn bị báo cáo nhanh kết quả trước lớp (1–2 phút).
+    </p>
+    <div style="margin-top:24px;padding:16px;background:var(--step-bg);border-radius:6px;text-align:left">
+      <p style="font-size:13px;color:var(--gfp-text);font-weight:500;margin-bottom:8px">📌 Nhắc nhở sau giờ học:</p>
+      <p style="font-size:13px;color:var(--muted);line-height:1.6">
+        ① Hoàn thành bài tập trên <strong>Azota</strong> (hạn 3 ngày)<br>
+        ② Vẽ sơ đồ tư duy cá nhân trên <strong>MindMeister</strong><br>
+        ③ Tham gia diễn đàn thảo luận trên <strong>Google Classroom</strong>
+      </p>
+    </div>
+    <button class="submit-btn" style="margin-top:20px" onclick="resetForm()">Quay lại phiếu</button>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════════════════════════════
+//  ⚙️  DÁN URL WEB APP CỦA BẠN VÀO ĐÂY SAU KHI DEPLOY
+//  (Extensions > Apps Script > Deploy > New deployment)
+// ════════════════════════════════════════════════════════════
+var SHEET_URL = "https://script.google.com/macros/s/https://script.google.com/macros/s/AKfycby2ZkI_0oNJ2iOW5X_ePe8Eu_ekGlIYHojPqIis912Lc7jG7XMwaHQPZ4wzT6sPKA8uDg/exec/exec";
+
+var currentGroup = null;
+
+document.querySelectorAll('input[name="nhom"]').forEach(function(radio) {
+  radio.addEventListener('change', function() {
+    currentGroup = this.value;
+    showGroup(currentGroup);
+  });
+});
+
+function showGroup(g) {
+  document.getElementById('no-group-msg').style.display = 'none';
+  document.querySelectorAll('.group-section').forEach(function(el) {
+    el.classList.remove('active');
+    el.style.display = 'none';
+  });
+  var target = document.getElementById('g' + g);
+  var common = document.getElementById('g-common');
+  if (target) { target.style.display = 'block'; target.classList.add('active'); }
+  if (common) { common.style.display = 'block'; common.classList.add('active'); }
+  setTimeout(function() {
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+
+// ── Thu thập bảng số liệu theo nhóm ─────────────────────────
+function getTableData(groupId) {
+  var section = document.getElementById('g' + groupId);
+  if (!section) return [];
+  var rows = section.querySelectorAll('.tbl tbody tr');
+  var result = [];
+  rows.forEach(function(tr) {
+    var cells = tr.querySelectorAll('td');
+    var rowData = [];
+    cells.forEach(function(td) {
+      var inp = td.querySelector('input');
+      rowData.push(inp ? inp.value.trim() : td.innerText.trim());
+    });
+    result.push(rowData);
+  });
+  return result;
+}
+
+// ── Thu thập tất cả textarea theo nhóm ──────────────────────
+function getTextAnswers(groupId) {
+  var section = document.getElementById('g' + groupId);
+  if (!section) return ['','','','',''];
+  var tas = section.querySelectorAll('textarea');
+  var out = [];
+  tas.forEach(function(ta) { out.push(ta.value.trim()); });
+  // đảm bảo đủ 5 phần tử
+  while (out.length < 5) out.push('');
+  return out.slice(0, 5);
+}
+
+// ── Nộp bài ─────────────────────────────────────────────────
+function submitForm() {
+  var name = document.getElementById('f-name').value.trim();
+  var cls  = document.getElementById('f-class').value.trim();
+  if (!name)         { alert('Vui lòng nhập họ tên!'); document.getElementById('f-name').focus(); return; }
+  if (!currentGroup) { alert('Vui lòng chọn nhóm!'); return; }
+
+  // Thu thập dữ liệu phần chung (g-common)
+  var commonTAs  = document.getElementById('g-common').querySelectorAll('textarea');
+  var ratingEl   = document.querySelector('input[name="rate"]:checked');
+
+  var payload = {
+    name:       name,
+    class:      cls,
+    group:      currentGroup,
+    tableData:  getTableData(currentGroup),
+    ans1:       getTextAnswers(currentGroup)[0],
+    ans2:       getTextAnswers(currentGroup)[1],
+    ans3:       getTextAnswers(currentGroup)[2],
+    ans4:       getTextAnswers(currentGroup)[3],
+    ans5:       getTextAnswers(currentGroup)[4],
+    photoDesc:  commonTAs[0] ? commonTAs[0].value.trim() : '',
+    conclude:   commonTAs[1] ? commonTAs[1].value.trim() : '',
+    question:   commonTAs[2] ? commonTAs[2].value.trim() : '',
+    rating:     ratingEl ? ratingEl.value + ' sao' : 'Chưa đánh giá',
+  };
+
+  // Kiểm tra URL đã cấu hình chưa
+  if (SHEET_URL.indexOf("PASTE_YOUR") !== -1) {
+    // Chế độ demo – chưa kết nối Sheets
+    console.log("Dữ liệu sẽ gửi:", payload);
+    _showSuccess(name, "⚠️ Chưa kết nối Google Sheets (chế độ demo). Dữ liệu hiển thị trong Console.");
+    return;
+  }
+
+  // Hiện loading
+  var btn = document.querySelector('.submit-btn');
+  btn.disabled = true;
+  btn.textContent = 'Đang gửi...';
+
+  // Gửi lên Google Sheets qua Apps Script
+  // Dùng hidden iframe – bypass hoàn toàn CORS & redirect của Apps Script
+  var encoded = encodeURIComponent(JSON.stringify(payload));
+  var url = SHEET_URL + '?data=' + encoded;
+
+  // Tạo iframe ẩn để submit mà không navigate trang
+  var iframeName = 'submit-iframe-' + Date.now();
+  var iframe = document.createElement('iframe');
+  iframe.name = iframeName;
+  iframe.style.display = 'none';
+  document.body.appendChild(iframe);
+
+  var form = document.createElement('form');
+  form.method = 'GET';
+  form.action = SHEET_URL;
+  form.target = iframeName;
+
+  var input = document.createElement('input');
+  input.type  = 'hidden';
+  input.name  = 'data';
+  input.value = JSON.stringify(payload);
+  form.appendChild(input);
+  document.body.appendChild(form);
+
+  // Submit qua iframe → Apps Script nhận được, trang không bị reload
+  form.submit();
+
+  // Hiện success sau 1.5s (đủ thời gian Apps Script xử lý)
+  setTimeout(function() {
+    document.body.removeChild(iframe);
+    document.body.removeChild(form);
+    _showSuccess(name, null);
+  }, 1500);
+}
+
+function _showSuccess(name, note) {
+  document.getElementById('mainForm').style.display = 'none';
+  var sp = document.getElementById('successPage');
+  sp.style.display = 'block';
+  if (note) {
+    var n = document.createElement('p');
+    n.style.cssText = 'background:#FFF3CD;color:#856404;padding:8px 12px;border-radius:4px;font-size:13px;margin-top:12px;';
+    n.textContent = note;
+    sp.querySelector('.success-screen').appendChild(n);
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function resetForm() {
+  document.getElementById('mainForm').style.display = 'block';
+  document.getElementById('successPage').style.display = 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function clearForm() {
+  if (!confirm('Xóa tất cả câu trả lời đã nhập?')) return;
+  document.querySelectorAll('input[type="text"], textarea').forEach(function(el) { el.value = ''; });
+  document.querySelectorAll('input[type="radio"]').forEach(function(el) { el.checked = false; });
+  currentGroup = null;
+  document.querySelectorAll('.group-section').forEach(function(el) {
+    el.classList.remove('active');
+    el.style.display = 'none';
+  });
+  document.getElementById('no-group-msg').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</html>
